@@ -24,8 +24,8 @@
         "topic": "",
         "payload": "T=29.4;H=40.0;L=107",
         "payloadType": "str",
-        "x": 170,
-        "y": 260,
+        "x": 150,
+        "y": 320,
         "wires": [
             [
                 "413f798c8464ba9e"
@@ -45,7 +45,7 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 740,
-        "y": 260,
+        "y": 320,
         "wires": []
     },
     {
@@ -53,19 +53,528 @@
         "type": "function",
         "z": "24daa7ec4aa84e3b",
         "name": "Validate and parse readings",
-        "func": "// Ignore messages that do not contain text.\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Check the message format.\nconst text = msg.payload.trim();\nconst match = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+)$/.exec(text);\n\nif (!match) {\n    return null;\n}\n\n// Convert text values to numbers.\nconst temperature = Number(match[1]);\nconst humidity = Number(match[2]);\nconst lightRaw = Number(match[3]);\n\n// Reject readings outside the expected ranges.\nif (\n    temperature < 0 || temperature > 50 ||\n    humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023\n) {\n    return null;\n}\n\n// Pass the validated readings to the next node.\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw\n};\n\nreturn msg;",
+        "func": "// Ignore messages that do not contain text.\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Check the message format.\nconst text = msg.payload.trim();\nconst match = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+)$/.exec(text);\n\nif (!match) {\n    return null;\n}\n\n// Convert text values to numbers.\nconst temperature = Number(match[1]);\nconst humidity = Number(match[2]);\nconst lightRaw = Number(match[3]);\n\n// Reject readings outside the expected ranges.\nif (\n    !Number.isFinite(temperature) ||\n    !Number.isFinite(humidity) ||\n    !Number.isFinite(lightRaw) ||\n    temperature < 0 || temperature > 50 ||\n    humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023\n) {\n    return null;\n}\n\n// Convert the raw ADC reading to voltage.\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    lightVoltage: Number((lightRaw * 5.0 / 1023).toFixed(2))};\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 480,
-        "y": 260,
+        "x": 400,
+        "y": 320,
         "wires": [
             [
-                "72c1f427893ab9d4"
+                "72c1f427893ab9d4",
+                "943b98130f0efc6f",
+                "dbb605a5b080ba20",
+                "219b42d3d552a4d1",
+                "36cd16a3f9f96951",
+                "10e7f5ff44508e9b",
+                "5af25ed51e072d80",
+                "2f241ac659f00e64"
             ]
         ]
+    },
+    {
+        "id": "943b98130f0efc6f",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Temperature",
+        "group": "d8f72698c39ffa2b",
+        "order": 1,
+        "value": "payload.temperature",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dbb605a5b080ba20",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Humidity",
+        "group": "d8f72698c39ffa2b",
+        "order": 2,
+        "value": "payload.humidity",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 740,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "219b42d3d552a4d1",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Light Raw",
+        "group": "d8f72698c39ffa2b",
+        "order": 3,
+        "value": "payload.lightRaw",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light Raw",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1023",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 740,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "36cd16a3f9f96951",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Light Voltage",
+        "group": "d8f72698c39ffa2b",
+        "order": 4,
+        "value": "payload.lightVoltage",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light Voltage",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "V",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "5",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "10e7f5ff44508e9b",
+        "type": "ui-chart",
+        "z": "24daa7ec4aa84e3b",
+        "group": "d8f72698c39ffa2b",
+        "name": "Temperature History",
+        "label": "Temperature History",
+        "order": 5,
+        "chartType": "line",
+        "category": "Temperature",
+        "categoryType": "str",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Temperature (°C)",
+        "yAxisProperty": "payload.temperature",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "50",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5af25ed51e072d80",
+        "type": "ui-chart",
+        "z": "24daa7ec4aa84e3b",
+        "group": "d8f72698c39ffa2b",
+        "name": "Light History",
+        "label": "Light History",
+        "order": 6,
+        "chartType": "line",
+        "category": "Light",
+        "categoryType": "str",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Light Raw (ADC)",
+        "yAxisProperty": "payload.lightRaw",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1023",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 750,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2f241ac659f00e64",
+        "type": "ui-chart",
+        "z": "24daa7ec4aa84e3b",
+        "group": "d8f72698c39ffa2b",
+        "name": "Humidity History",
+        "label": "Humidity History",
+        "order": 7,
+        "chartType": "line",
+        "category": "Humidity",
+        "categoryType": "str",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Humidity(%)",
+        "yAxisProperty": "payload.humidity",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 760,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d8f72698c39ffa2b",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "522317148711c883",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "7e7e59624f471d65",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "b63d901054e853e1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "7e7e59624f471d65",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b63d901054e853e1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "da218dafa98988e8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
     }
 ]
