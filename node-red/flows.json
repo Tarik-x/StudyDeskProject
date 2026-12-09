@@ -71,7 +71,9 @@
                 "36cd16a3f9f96951",
                 "10e7f5ff44508e9b",
                 "5af25ed51e072d80",
-                "2f241ac659f00e64"
+                "2f241ac659f00e64",
+                "77d1891cdf1d6a11",
+                "5ead85529b6e82da"
             ]
         ]
     },
@@ -135,7 +137,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Humidity",
         "group": "d8f72698c39ffa2b",
-        "order": 2,
+        "order": 4,
         "value": "payload.humidity",
         "valueType": "msg",
         "width": 3,
@@ -189,7 +191,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Light Raw",
         "group": "d8f72698c39ffa2b",
-        "order": 3,
+        "order": 5,
         "value": "payload.lightRaw",
         "valueType": "msg",
         "width": 3,
@@ -243,7 +245,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Light Voltage",
         "group": "d8f72698c39ffa2b",
-        "order": 4,
+        "order": 6,
         "value": "payload.lightVoltage",
         "valueType": "msg",
         "width": 3,
@@ -298,7 +300,7 @@
         "group": "d8f72698c39ffa2b",
         "name": "Temperature History",
         "label": "Temperature History",
-        "order": 5,
+        "order": 7,
         "chartType": "line",
         "category": "Temperature",
         "categoryType": "str",
@@ -360,7 +362,7 @@
         "group": "d8f72698c39ffa2b",
         "name": "Light History",
         "label": "Light History",
-        "order": 6,
+        "order": 8,
         "chartType": "line",
         "category": "Light",
         "categoryType": "str",
@@ -422,7 +424,7 @@
         "group": "d8f72698c39ffa2b",
         "name": "Humidity History",
         "label": "Humidity History",
-        "order": 7,
+        "order": 9,
         "chartType": "line",
         "category": "Humidity",
         "categoryType": "str",
@@ -475,6 +477,246 @@
         "y": 140,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "77d1891cdf1d6a11",
+        "type": "function",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Calculate Statistics",
+        "func": "const temperature = msg.payload.temperature;\n\nif (!Number.isFinite(temperature)) {\n    return null;\n}\n\n// Keep the latest 10 temperature readings.\nlet readings = context.get(\"readings\") || [];\nreadings.push(temperature);\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\n// Calculate the average of the available readings.\nconst total = readings.reduce((sum, value) => sum + value, 0);\nconst average = total / readings.length;\n\n// Track the highest temperature since tracking started.\nconst previousMax = context.get(\"maxTemperature\");\nconst maximum = previousMax === undefined\n    ? temperature\n    : Math.max(previousMax, temperature);\n\ncontext.set(\"maxTemperature\", maximum);\n\nmsg.payload = {\n    averageTemperature: Number(average.toFixed(1)),\n    maxTemperature: maximum,\n    sampleCount: readings.length\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 780,
+        "wires": [
+            [
+                "60397754afbb52a5",
+                "15a6a7ea46f07cc1",
+                "977768cc2dcff959"
+            ]
+        ]
+    },
+    {
+        "id": "60397754afbb52a5",
+        "type": "debug",
+        "z": "24daa7ec4aa84e3b",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "15a6a7ea46f07cc1",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Average Temperature (last 10)",
+        "group": "d8f72698c39ffa2b",
+        "order": 2,
+        "value": "payload.averageTemperature",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Average Temperature (last 10)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 730,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "977768cc2dcff959",
+        "type": "ui-gauge",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Maximum Temperature ",
+        "group": "d8f72698c39ffa2b",
+        "order": 3,
+        "value": "payload.maxTemperature",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Maximum Temperature ",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 700,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aee174cda6853c87",
+        "type": "inject",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Warm sample",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "T=35.0;H=40.0;L=107",
+        "payloadType": "str",
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "413f798c8464ba9e"
+            ]
+        ]
+    },
+    {
+        "id": "5ead85529b6e82da",
+        "type": "function",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Check Light Level",
+        "func": "const lightRaw = msg.payload.lightRaw;\n\nif (!Number.isFinite(lightRaw)) {\n    return null;\n}\n\nmsg.payload = lightRaw < 60\n    ? \"Low light - turn on your desk lamp\"\n    : \"Light level is above the alert threshold\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 480,
+        "wires": [
+            [
+                "67e0bedeeb67d55a"
+            ]
+        ]
+    },
+    {
+        "id": "67e0bedeeb67d55a",
+        "type": "ui-text",
+        "z": "24daa7ec4aa84e3b",
+        "group": "d8f72698c39ffa2b",
+        "order": 0,
+        "width": "6",
+        "height": "1",
+        "name": "Light Alert",
+        "label": "Light Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 600,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "3b984295c7ea65f6",
+        "type": "inject",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Low Light Sensor",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "T=29.4;H=40.0;L=20",
+        "payloadType": "str",
+        "x": 360,
+        "y": 220,
+        "wires": [
+            [
+                "413f798c8464ba9e"
+            ]
         ]
     },
     {
@@ -570,7 +812,7 @@
         }
     },
     {
-        "id": "da218dafa98988e8",
+        "id": "88c170893e8dee4b",
         "type": "global-config",
         "env": [],
         "modules": {
