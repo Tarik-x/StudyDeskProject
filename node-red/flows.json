@@ -648,6 +648,20 @@
         ]
     },
     {
+        "id": "715f514f708a29a2",
+        "type": "serial in",
+        "z": "24daa7ec4aa84e3b",
+        "name": "Arduino Sensor Data",
+        "serial": "0f733f2749a57b27",
+        "x": 130,
+        "y": 480,
+        "wires": [
+            [
+                "413f798c8464ba9e"
+            ]
+        ]
+    },
+    {
         "id": "d8f72698c39ffa2b",
         "type": "ui-group",
         "name": "Live Readings",
@@ -694,6 +708,26 @@
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
+    },
+    {
+        "id": "0f733f2749a57b27",
+        "type": "serial-port",
+        "name": "Arduino USB",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
     },
     {
         "id": "522317148711c883",
@@ -773,11 +807,12 @@
         }
     },
     {
-        "id": "e7276443af4759f1",
+        "id": "6c492b970c6e9e89",
         "type": "global-config",
         "env": [],
         "modules": {
-            "@flowfuse/node-red-dashboard": "1.39.0"
+            "@flowfuse/node-red-dashboard": "1.39.0",
+            "node-red-node-serialport": "2.1.1"
         }
     }
 ]
