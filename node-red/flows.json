@@ -8,6 +8,159 @@
         "env": []
     },
     {
+        "id": "39fa3b29597919c9",
+        "type": "tab",
+        "label": "Validation Tests",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7e7e59624f471d65",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b63d901054e853e1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "522317148711c883",
+        "type": "ui-page",
+        "name": "Study Desk Monitor",
+        "ui": "7e7e59624f471d65",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "b63d901054e853e1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "d8f72698c39ffa2b",
+        "type": "ui-group",
+        "name": "Live Readings",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "69cd0f6eb8c59e9a",
+        "type": "ui-group",
+        "name": "Statistics",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1e1c8ad1e64dcb7f",
+        "type": "ui-group",
+        "name": "History",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0f733f2749a57b27",
+        "type": "serial-port",
+        "name": "Arduino USB",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
         "id": "ab3d8e807f55f7d5",
         "type": "inject",
         "z": "24daa7ec4aa84e3b",
@@ -662,152 +815,131 @@
         ]
     },
     {
-        "id": "d8f72698c39ffa2b",
-        "type": "ui-group",
-        "name": "Live Readings",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
+        "id": "b6f24240bc9b6596",
+        "type": "function",
+        "z": "39fa3b29597919c9",
+        "name": "Validate and parse readings",
+        "func": "// Ignore messages that do not contain text.\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Check the message format.\nconst text = msg.payload.trim();\nconst match = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+)$/.exec(text);\n\nif (!match) {\n    return null;\n}\n\n// Convert text values to numbers.\nconst temperature = Number(match[1]);\nconst humidity = Number(match[2]);\nconst lightRaw = Number(match[3]);\n\n// Reject readings outside the expected ranges.\nif (\n    !Number.isFinite(temperature) ||\n    !Number.isFinite(humidity) ||\n    !Number.isFinite(lightRaw) ||\n    temperature < 0 || temperature > 50 ||\n    humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023\n) {\n    return null;\n}\n\n// Convert the raw ADC reading to voltage.\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    lightVoltage: Number((lightRaw * 5.0 / 1023).toFixed(2))};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 300,
+        "wires": [
+            [
+                "3ab0e1ede44b0202"
+            ]
+        ]
     },
     {
-        "id": "1e1c8ad1e64dcb7f",
-        "type": "ui-group",
-        "name": "History",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "69cd0f6eb8c59e9a",
-        "type": "ui-group",
-        "name": "Statistics",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "0f733f2749a57b27",
-        "type": "serial-port",
-        "name": "Arduino USB",
-        "serialport": "COM3",
-        "serialbaud": "9600",
-        "databits": 8,
-        "parity": "none",
-        "stopbits": 1,
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "",
-        "responsetimeout": 10000
-    },
-    {
-        "id": "522317148711c883",
-        "type": "ui-page",
-        "name": "Study Desk Monitor",
-        "ui": "7e7e59624f471d65",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "b63d901054e853e1",
-        "breakpoints": [
+        "id": "8fe08de25d450ea4",
+        "type": "inject",
+        "z": "39fa3b29597919c9",
+        "name": "Valid Sample",
+        "props": [
             {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
+                "p": "payload"
             },
             {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
+                "p": "topic",
+                "vt": "str"
             }
         ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "T=29.4;H=40.0;L=107",
+        "payloadType": "str",
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "b6f24240bc9b6596"
+            ]
+        ]
     },
     {
-        "id": "7e7e59624f471d65",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
+        "id": "3ab0e1ede44b0202",
+        "type": "debug",
+        "z": "39fa3b29597919c9",
+        "name": "Validation Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "7a7af218b518ede8",
+        "type": "inject",
+        "z": "39fa3b29597919c9",
+        "name": "Invalid Humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
         ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "T=29.4;H=150.0;L=107",
+        "payloadType": "str",
+        "x": 140,
+        "y": 380,
+        "wires": [
+            [
+                "b6f24240bc9b6596"
+            ]
+        ]
     },
     {
-        "id": "b63d901054e853e1",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
+        "id": "1a74d57fd597bd13",
+        "type": "inject",
+        "z": "39fa3b29597919c9",
+        "name": "Invalid Format",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "T=abc;H=40.0;L=107",
+        "payloadType": "str",
+        "x": 130,
+        "y": 460,
+        "wires": [
+            [
+                "b6f24240bc9b6596"
+            ]
+        ]
     },
     {
-        "id": "6c492b970c6e9e89",
+        "id": "87323685df42e198",
         "type": "global-config",
         "env": [],
         "modules": {
