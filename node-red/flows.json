@@ -83,7 +83,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Temperature",
         "group": "d8f72698c39ffa2b",
-        "order": 1,
+        "order": 2,
         "value": "payload.temperature",
         "valueType": "msg",
         "width": 3,
@@ -100,19 +100,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
+                "color": "#0c32ed",
                 "text": "",
                 "textType": "label"
             }
@@ -137,7 +125,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Humidity",
         "group": "d8f72698c39ffa2b",
-        "order": 4,
+        "order": 3,
         "value": "payload.humidity",
         "valueType": "msg",
         "width": 3,
@@ -154,19 +142,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
+                "color": "#2b00ff",
                 "text": "",
                 "textType": "label"
             }
@@ -191,7 +167,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Light Raw",
         "group": "d8f72698c39ffa2b",
-        "order": 5,
+        "order": 4,
         "value": "payload.lightRaw",
         "valueType": "msg",
         "width": 3,
@@ -208,19 +184,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
+                "color": "#0011ff",
                 "text": "",
                 "textType": "label"
             }
@@ -245,7 +209,7 @@
         "z": "24daa7ec4aa84e3b",
         "name": "Light Voltage",
         "group": "d8f72698c39ffa2b",
-        "order": 6,
+        "order": 5,
         "value": "payload.lightVoltage",
         "valueType": "msg",
         "width": 3,
@@ -262,19 +226,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "2",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ea5353",
+                "color": "#1e00ff",
                 "text": "",
                 "textType": "label"
             }
@@ -297,10 +249,10 @@
         "id": "10e7f5ff44508e9b",
         "type": "ui-chart",
         "z": "24daa7ec4aa84e3b",
-        "group": "d8f72698c39ffa2b",
+        "group": "1e1c8ad1e64dcb7f",
         "name": "Temperature History",
         "label": "Temperature History",
-        "order": 7,
+        "order": 1,
         "chartType": "line",
         "category": "Temperature",
         "categoryType": "str",
@@ -359,10 +311,10 @@
         "id": "5af25ed51e072d80",
         "type": "ui-chart",
         "z": "24daa7ec4aa84e3b",
-        "group": "d8f72698c39ffa2b",
+        "group": "1e1c8ad1e64dcb7f",
         "name": "Light History",
         "label": "Light History",
-        "order": 8,
+        "order": 2,
         "chartType": "line",
         "category": "Light",
         "categoryType": "str",
@@ -421,10 +373,10 @@
         "id": "2f241ac659f00e64",
         "type": "ui-chart",
         "z": "24daa7ec4aa84e3b",
-        "group": "d8f72698c39ffa2b",
+        "group": "1e1c8ad1e64dcb7f",
         "name": "Humidity History",
         "label": "Humidity History",
-        "order": 9,
+        "order": 3,
         "chartType": "line",
         "category": "Humidity",
         "categoryType": "str",
@@ -522,8 +474,8 @@
         "type": "ui-gauge",
         "z": "24daa7ec4aa84e3b",
         "name": "Average Temperature (last 10)",
-        "group": "d8f72698c39ffa2b",
-        "order": 2,
+        "group": "69cd0f6eb8c59e9a",
+        "order": 1,
         "value": "payload.averageTemperature",
         "valueType": "msg",
         "width": 3,
@@ -540,19 +492,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
+                "color": "#0400ff",
                 "text": "",
                 "textType": "label"
             }
@@ -576,8 +516,8 @@
         "type": "ui-gauge",
         "z": "24daa7ec4aa84e3b",
         "name": "Maximum Temperature ",
-        "group": "d8f72698c39ffa2b",
-        "order": 3,
+        "group": "69cd0f6eb8c59e9a",
+        "order": 2,
         "value": "payload.maxTemperature",
         "valueType": "msg",
         "width": 3,
@@ -594,19 +534,7 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
+                "color": "#0008ff",
                 "text": "",
                 "textType": "label"
             }
@@ -675,7 +603,7 @@
         "type": "ui-text",
         "z": "24daa7ec4aa84e3b",
         "group": "d8f72698c39ffa2b",
-        "order": 0,
+        "order": 1,
         "width": "6",
         "height": "1",
         "name": "Light Alert",
@@ -722,14 +650,47 @@
     {
         "id": "d8f72698c39ffa2b",
         "type": "ui-group",
-        "name": "Group 1",
+        "name": "Live Readings",
         "page": "522317148711c883",
         "width": 6,
         "height": 1,
         "order": 1,
+        "showTitle": true,
         "className": "",
-        "visible": true,
-        "disabled": false,
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1e1c8ad1e64dcb7f",
+        "type": "ui-group",
+        "name": "History",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "69cd0f6eb8c59e9a",
+        "type": "ui-group",
+        "name": "Statistics",
+        "page": "522317148711c883",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
@@ -737,7 +698,7 @@
     {
         "id": "522317148711c883",
         "type": "ui-page",
-        "name": "Page 1",
+        "name": "Study Desk Monitor",
         "ui": "7e7e59624f471d65",
         "path": "/page1",
         "icon": "home",
@@ -746,23 +707,23 @@
         "breakpoints": [
             {
                 "name": "Default",
-                "px": 0,
-                "cols": 3
+                "px": "0",
+                "cols": "3"
             },
             {
                 "name": "Tablet",
-                "px": 576,
-                "cols": 6
+                "px": "576",
+                "cols": "6"
             },
             {
                 "name": "Small Desktop",
-                "px": 768,
-                "cols": 9
+                "px": "768",
+                "cols": "9"
             },
             {
                 "name": "Desktop",
-                "px": 1024,
-                "cols": 12
+                "px": "1024",
+                "cols": "12"
             }
         ],
         "tabs": [],
@@ -812,7 +773,7 @@
         }
     },
     {
-        "id": "88c170893e8dee4b",
+        "id": "e7276443af4759f1",
         "type": "global-config",
         "env": [],
         "modules": {
