@@ -60,7 +60,15 @@ T=25.8;H=32.0;L=124;D=35.0;Q=60;M=0;E=0
 See the [README](../README.md) for field definitions and control commands.
 
 ## Hardware photographs
-These existing photographs show the earlier Tier 1 arrangement. They do not document the added HC-SR04, buzzer or 220 Ω resistor. Add photographs of the final Tier 2 build before submission.
+The final Tier 2 build is shown below, followed by the earlier Tier 1 photographs for comparison. Photographs supplement the connection tables; some connections are obscured by components or wires.
+
+### Final Tier 2 build
+
+![Tier 2 hardware overview](tier2-overview.webp)
+
+![Tier 2 hardware close-up with buzzer and series resistor](tier2-closeup.webp)
+
+### Earlier Tier 1 build
 
 ![Tier 1 hardware overview](hardware-overview.jpg)
 

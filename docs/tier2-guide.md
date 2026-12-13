@@ -8,7 +8,7 @@ Status: compiled and uploaded on the real UNO; serial telemetry, both dashboard 
 - `docs/tier2-guide.md`: setup, design decisions and physical test checklist.
 - `docs/software-checks.md`: completed software checks and their limits.
 
-The README and wiring document describe Tier 2. Existing hardware photographs show Tier 1 and need final-build supplements.
+The README and wiring document describe Tier 2. Final Tier 2 overview and close-up photographs are linked in wiring.md, alongside the earlier Tier 1 photographs.
 
 ## Wiring (disconnect USB first)
 Existing DHT11 and LDR wiring stays unchanged. Breadboard power rails are unused.

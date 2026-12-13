@@ -34,11 +34,13 @@ Preparation checks below are separate from physical tests performed by the stude
 
 These observations establish the tested UI and hardware behaviours. Screenshots alone do not independently verify every statistical formula; the known-value logic assertions cover those calculations.
 
+Final Tier 2 overview and close-up photographs have also been added to the wiring document.
+
 ## Still pending
 - Physical no-echo/unknown-distance display and corresponding chart omission.
 - Dashboard reconnect without replaying a beep or changing Arduino settings.
 - USB disconnection causing a stale-data indication.
-- Final Tier 2 hardware photographs, demonstration video and submission review.
+- Demonstration video and submission review.
 
 The included host C++ checks use mocked hardware and are separate from the successful real UNO build. Browser rendering was not tested in the preparation environment; it was subsequently checked on the student's computer.
 
