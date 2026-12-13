@@ -1,90 +1,67 @@
-\# Wiring — Study Desk Monitor
+# Wiring — Study Desk Monitor
 
+Disconnect USB power before changing wiring. Follow printed sensor pin labels. The breadboard power rails are unused. Within each numbered row, holes a–e are connected; f–j form a separate connected group across the centre gap.
 
+## LDR voltage divider
+The LDR connects from 5 V to the A0 junction. A 1 kΩ resistor connects from that junction to GND. Covering the LDR decreases the raw reading.
 
-Disconnect USB power before changing any wiring.
+| Component or jumper | Connection in this build |
+| --- | --- |
+| LDR | a10 to a15 |
+| 1 kΩ resistor | b15 to b21 |
+| Arduino 5 V | e10 |
+| Arduino A0 | e15 |
+| Arduino GND | e21 |
 
+Rows 10, 15 and 21 therefore provide 5 V, the A0 signal junction and GND respectively, on the a–e side.
 
+## DHT11 module
 
-\## LDR voltage divider
+| Module pin | Connection |
+| --- | --- |
+| S / Signal | Arduino D2 |
+| VCC / + | c10, shared 5 V row |
+| GND / - | c21, shared GND row |
 
+Use the module's labels rather than its viewing orientation.
 
+## HC-SR04 ultrasonic sensor
 
-```mermaid
+| Sensor pin | Connection | Wire colour used |
+| --- | --- | --- |
+| VCC | d10, shared 5 V row | Blue |
+| Trig | Arduino D7 | Yellow |
+| Echo | Arduino D8 | Green |
+| GND | d21, shared GND row | Purple |
 
-flowchart TD
+Point the two round transducers toward the object. This build uses a 5 V UNO; do not assume the same direct Echo connection is suitable for a 3.3 V board.
 
-&#x20;   V\["Arduino 5V"] --- L\["LDR"]
+## Passive buzzer and 220 Ω series resistor
 
-&#x20;   L --- J(("Junction"))
+| Component or jumper | Connection |
+| --- | --- |
+| Buzzer positive (+) lead | e30 |
+| Buzzer negative lead | e33 |
+| 220 Ω resistor | a30 to a35 |
+| Arduino D6 jumper | e35 |
+| Ground jumper | b33 to a21 |
 
-&#x20;   J --- A\["Arduino A0"]
+The electrical path is Arduino D6 → 220 Ω resistor → buzzer positive → buzzer negative → Arduino GND. Row 35 connects D6 to the resistor, row 30 connects the resistor to the positive lead, and row 33 connects the negative lead to ground. Use free holes on these same connected rows if the buzzer body blocks access. The resistor is in series; do not bypass it.
 
-&#x20;   J --- R\["1 kΩ resistor"]
+## Built-in LED and serial communication
+The built-in LED needs no external wiring. In automatic mode it turns on when `lightRaw < lightThreshold`; the default threshold is 60. Dashboard ON/OFF commands override it until automatic mode is restored.
 
-&#x20;   R --- G\["Arduino GND"]
+USB serial uses 9600 baud, 8 data bits, no parity and 1 stop bit. A sample line is:
 
+```text
+T=25.8;H=32.0;L=124;D=35.0;Q=60;M=0;E=0
 ```
 
+See the [README](../README.md) for field definitions and control commands.
 
+## Hardware photographs
+These existing photographs show the earlier Tier 1 arrangement. They do not document the added HC-SR04, buzzer or 220 Ω resistor. Add photographs of the final Tier 2 build before submission.
 
-The LDR connects between 5V and A0.
+![Tier 1 hardware overview](hardware-overview.jpg)
 
-The 1 kΩ resistor connects between A0 and GND.
-
-In this arrangement, the ADC reading decreases when the LDR is covered.
-
-
-
-\## DHT11 module
-
-
-
-| Module pin | Arduino connection |
-
-|---|---|
-
-| S / Signal | Digital pin 2 |
-
-| VCC / + | 5V |
-
-| GND / - | GND |
-
-
-
-Follow the module's printed pin labels rather than its viewing orientation.
-
-Both sensors share the Arduino's 5V supply and GND.
-
-The breadboard power rails are not used in this build.
-
-
-
-\## Output and communication
-
-
-
-\- Built-in LED: ON when lightRaw < 60; OFF when lightRaw >= 60.
-
-\- USB serial: 9600 baud, 8 data bits, no parity, 1 stop bit.
-
-\- One sensor message approximately every 2 seconds.
-
-\- Message format: T=25.6;H=30.0;L=117
-
-\- Approximate voltage: lightRaw × 5.0 / 1023.
-
-\- Voltage is the divider output voltage, not a lux measurement.
-
-
-
-\## Hardware photographs
-
-
-
-!\[Hardware overview](hardware-overview.jpg)
-
-
-
-!\[Hardware close-up](hardware-closeup.jpg)
-
+![Tier 1 hardware close-up](hardware-closeup.jpg)
