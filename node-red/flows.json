@@ -1,944 +1,1663 @@
 [
-    {
-        "id": "24daa7ec4aa84e3b",
-        "type": "tab",
-        "label": "Flow 1",
-        "disabled": false,
-        "info": "",
-        "env": []
+  {
+    "id": "24daa7ec4aa84e3b",
+    "type": "tab",
+    "label": "Study Desk Monitor - Tier 2",
+    "disabled": false,
+    "info": "USB sensors -> strict parser -> live UI / statistics / charts. Dashboard controls -> validated commands -> shared serial out. Passive buzzer: D6 to GND. See docs/tier2-guide.md.",
+    "env": []
+  },
+  {
+    "id": "39fa3b29597919c9",
+    "type": "tab",
+    "label": "Validation Tests",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "7e7e59624f471d65",
+    "type": "ui-base",
+    "name": "Study Desk Monitor",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "b63d901054e853e1",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#185c77",
+      "bgPage": "#eef4f7",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d7e3e9"
     },
-    {
-        "id": "39fa3b29597919c9",
-        "type": "tab",
-        "label": "Validation Tests",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
-        "id": "7e7e59624f471d65",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "b63d901054e853e1",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "522317148711c883",
-        "type": "ui-page",
-        "name": "Study Desk Monitor",
-        "ui": "7e7e59624f471d65",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "b63d901054e853e1",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "d8f72698c39ffa2b",
-        "type": "ui-group",
-        "name": "Live Readings",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "69cd0f6eb8c59e9a",
-        "type": "ui-group",
-        "name": "Statistics",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "1e1c8ad1e64dcb7f",
-        "type": "ui-group",
-        "name": "History",
-        "page": "522317148711c883",
-        "width": 6,
-        "height": 1,
-        "order": 3,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "0f733f2749a57b27",
-        "type": "serial-port",
-        "name": "Arduino USB",
-        "serialport": "COM3",
-        "serialbaud": "9600",
-        "databits": 8,
-        "parity": "none",
-        "stopbits": 1,
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "",
-        "responsetimeout": 10000
-    },
-    {
-        "id": "ab3d8e807f55f7d5",
-        "type": "inject",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Sample sensor data",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=29.4;H=40.0;L=107",
-        "payloadType": "str",
-        "x": 150,
-        "y": 320,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "72c1f427893ab9d4",
-        "type": "debug",
-        "z": "24daa7ec4aa84e3b",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 740,
-        "y": 320,
-        "wires": []
-    },
-    {
-        "id": "413f798c8464ba9e",
-        "type": "function",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Validate and parse readings",
-        "func": "// Ignore messages that do not contain text.\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Check the message format.\nconst text = msg.payload.trim();\nconst match = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+)$/.exec(text);\n\nif (!match) {\n    return null;\n}\n\n// Convert text values to numbers.\nconst temperature = Number(match[1]);\nconst humidity = Number(match[2]);\nconst lightRaw = Number(match[3]);\n\n// Reject readings outside the expected ranges.\nif (\n    !Number.isFinite(temperature) ||\n    !Number.isFinite(humidity) ||\n    !Number.isFinite(lightRaw) ||\n    temperature < 0 || temperature > 50 ||\n    humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023\n) {\n    return null;\n}\n\n// Convert the raw ADC reading to voltage.\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    lightVoltage: Number((lightRaw * 5.0 / 1023).toFixed(2))};\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 400,
-        "y": 320,
-        "wires": [
-            [
-                "72c1f427893ab9d4",
-                "943b98130f0efc6f",
-                "dbb605a5b080ba20",
-                "219b42d3d552a4d1",
-                "36cd16a3f9f96951",
-                "10e7f5ff44508e9b",
-                "5af25ed51e072d80",
-                "2f241ac659f00e64",
-                "77d1891cdf1d6a11",
-                "5ead85529b6e82da"
-            ]
-        ]
-    },
-    {
-        "id": "943b98130f0efc6f",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Temperature",
-        "group": "d8f72698c39ffa2b",
-        "order": 2,
-        "value": "payload.temperature",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Temperature",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "°C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#0c32ed",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "50",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 750,
-        "y": 260,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "dbb605a5b080ba20",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Humidity",
-        "group": "d8f72698c39ffa2b",
-        "order": 3,
-        "value": "payload.humidity",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Humidity",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#2b00ff",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "100",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 740,
-        "y": 380,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "219b42d3d552a4d1",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Light Raw",
-        "group": "d8f72698c39ffa2b",
-        "order": 4,
-        "value": "payload.lightRaw",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Light Raw",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "ADC",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#0011ff",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "1023",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 740,
-        "y": 440,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "36cd16a3f9f96951",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Light Voltage",
-        "group": "d8f72698c39ffa2b",
-        "order": 5,
-        "value": "payload.lightVoltage",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Light Voltage",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "V",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#1e00ff",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "5",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 750,
-        "y": 200,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "10e7f5ff44508e9b",
-        "type": "ui-chart",
-        "z": "24daa7ec4aa84e3b",
-        "group": "1e1c8ad1e64dcb7f",
-        "name": "Temperature History",
-        "label": "Temperature History",
-        "order": 1,
-        "chartType": "line",
-        "category": "Temperature",
-        "categoryType": "str",
-        "xAxisLabel": "Time",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Temperature (°C)",
-        "yAxisProperty": "payload.temperature",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "50",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "10",
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 780,
-        "y": 500,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "5af25ed51e072d80",
-        "type": "ui-chart",
-        "z": "24daa7ec4aa84e3b",
-        "group": "1e1c8ad1e64dcb7f",
-        "name": "Light History",
-        "label": "Light History",
-        "order": 2,
-        "chartType": "line",
-        "category": "Light",
-        "categoryType": "str",
-        "xAxisLabel": "Time",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Light Raw (ADC)",
-        "yAxisProperty": "payload.lightRaw",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "1023",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "10",
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 750,
-        "y": 560,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "2f241ac659f00e64",
-        "type": "ui-chart",
-        "z": "24daa7ec4aa84e3b",
-        "group": "1e1c8ad1e64dcb7f",
-        "name": "Humidity History",
-        "label": "Humidity History",
-        "order": 3,
-        "chartType": "line",
-        "category": "Humidity",
-        "categoryType": "str",
-        "xAxisLabel": "Time",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Humidity(%)",
-        "yAxisProperty": "payload.humidity",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "100",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "10",
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": "4",
-        "className": "",
-        "interpolation": "linear",
-        "x": 760,
-        "y": 140,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "77d1891cdf1d6a11",
-        "type": "function",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Calculate Statistics",
-        "func": "const temperature = msg.payload.temperature;\n\nif (!Number.isFinite(temperature)) {\n    return null;\n}\n\n// Keep the latest 10 temperature readings.\nlet readings = context.get(\"readings\") || [];\nreadings.push(temperature);\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\n// Calculate the average of the available readings.\nconst total = readings.reduce((sum, value) => sum + value, 0);\nconst average = total / readings.length;\n\n// Track the highest temperature since tracking started.\nconst previousMax = context.get(\"maxTemperature\");\nconst maximum = previousMax === undefined\n    ? temperature\n    : Math.max(previousMax, temperature);\n\ncontext.set(\"maxTemperature\", maximum);\n\nmsg.payload = {\n    averageTemperature: Number(average.toFixed(1)),\n    maxTemperature: maximum,\n    sampleCount: readings.length\n};\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 390,
-        "y": 780,
-        "wires": [
-            [
-                "60397754afbb52a5",
-                "15a6a7ea46f07cc1",
-                "977768cc2dcff959"
-            ]
-        ]
-    },
-    {
-        "id": "60397754afbb52a5",
-        "type": "debug",
-        "z": "24daa7ec4aa84e3b",
-        "name": "debug 2",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 660,
-        "y": 780,
-        "wires": []
-    },
-    {
-        "id": "15a6a7ea46f07cc1",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Average Temperature (last 10)",
-        "group": "69cd0f6eb8c59e9a",
-        "order": 1,
-        "value": "payload.averageTemperature",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Average Temperature (last 10)",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "°C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#0400ff",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "50",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 730,
-        "y": 840,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "977768cc2dcff959",
-        "type": "ui-gauge",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Maximum Temperature ",
-        "group": "69cd0f6eb8c59e9a",
-        "order": 2,
-        "value": "payload.maxTemperature",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Maximum Temperature ",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "°C",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#0008ff",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "50",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 700,
-        "y": 900,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "aee174cda6853c87",
-        "type": "inject",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Warm sample",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=35.0;H=40.0;L=107",
-        "payloadType": "str",
-        "x": 130,
-        "y": 400,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "5ead85529b6e82da",
-        "type": "function",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Check Light Level",
-        "func": "const lightRaw = msg.payload.lightRaw;\n\nif (!Number.isFinite(lightRaw)) {\n    return null;\n}\n\nmsg.payload = lightRaw < 60\n    ? \"Low light - turn on your desk lamp\"\n    : \"Light level is above the alert threshold\";\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 390,
-        "y": 480,
-        "wires": [
-            [
-                "67e0bedeeb67d55a"
-            ]
-        ]
-    },
-    {
-        "id": "67e0bedeeb67d55a",
-        "type": "ui-text",
-        "z": "24daa7ec4aa84e3b",
-        "group": "d8f72698c39ffa2b",
-        "order": 1,
-        "width": "6",
-        "height": "1",
-        "name": "Light Alert",
-        "label": "Light Status",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 600,
-        "y": 620,
-        "wires": []
-    },
-    {
-        "id": "3b984295c7ea65f6",
-        "type": "inject",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Low Light Sensor",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=29.4;H=40.0;L=20",
-        "payloadType": "str",
-        "x": 140,
-        "y": 240,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "715f514f708a29a2",
-        "type": "serial in",
-        "z": "24daa7ec4aa84e3b",
-        "name": "Arduino Sensor Data",
-        "serial": "0f733f2749a57b27",
-        "x": 130,
-        "y": 460,
-        "wires": [
-            [
-                "413f798c8464ba9e"
-            ]
-        ]
-    },
-    {
-        "id": "b6f24240bc9b6596",
-        "type": "function",
-        "z": "39fa3b29597919c9",
-        "name": "Validate and parse readings",
-        "func": "// Ignore messages that do not contain text.\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Check the message format.\nconst text = msg.payload.trim();\nconst match = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+)$/.exec(text);\n\nif (!match) {\n    return null;\n}\n\n// Convert text values to numbers.\nconst temperature = Number(match[1]);\nconst humidity = Number(match[2]);\nconst lightRaw = Number(match[3]);\n\n// Reject readings outside the expected ranges.\nif (\n    !Number.isFinite(temperature) ||\n    !Number.isFinite(humidity) ||\n    !Number.isFinite(lightRaw) ||\n    temperature < 0 || temperature > 50 ||\n    humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023\n) {\n    return null;\n}\n\n// Convert the raw ADC reading to voltage.\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    lightVoltage: Number((lightRaw * 5.0 / 1023).toFixed(2))};\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 420,
-        "y": 300,
-        "wires": [
-            [
-                "3ab0e1ede44b0202"
-            ]
-        ]
-    },
-    {
-        "id": "8fe08de25d450ea4",
-        "type": "inject",
-        "z": "39fa3b29597919c9",
-        "name": "Valid Sample",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=29.4;H=40.0;L=107",
-        "payloadType": "str",
-        "x": 130,
-        "y": 300,
-        "wires": [
-            [
-                "b6f24240bc9b6596"
-            ]
-        ]
-    },
-    {
-        "id": "3ab0e1ede44b0202",
-        "type": "debug",
-        "z": "39fa3b29597919c9",
-        "name": "Validation Result",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 770,
-        "y": 300,
-        "wires": []
-    },
-    {
-        "id": "7a7af218b518ede8",
-        "type": "inject",
-        "z": "39fa3b29597919c9",
-        "name": "Invalid Humidity",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=29.4;H=150.0;L=107",
-        "payloadType": "str",
-        "x": 140,
-        "y": 380,
-        "wires": [
-            [
-                "b6f24240bc9b6596"
-            ]
-        ]
-    },
-    {
-        "id": "1a74d57fd597bd13",
-        "type": "inject",
-        "z": "39fa3b29597919c9",
-        "name": "Invalid Format",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "T=abc;H=40.0;L=107",
-        "payloadType": "str",
-        "x": 130,
-        "y": 460,
-        "wires": [
-            [
-                "b6f24240bc9b6596"
-            ]
-        ]
-    },
-    {
-        "id": "0a7def4b82ca03f4",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.39.0",
-            "node-red-node-serialport": "2.1.1"
-        }
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "14px",
+      "widgetGap": "12px"
     }
+  },
+  {
+    "id": "522317148711c883",
+    "type": "ui-page",
+    "name": "Live and Controls",
+    "ui": "7e7e59624f471d65",
+    "path": "/page1",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "b63d901054e853e1",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "sd-page",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "d8f72698c39ffa2b",
+    "type": "ui-group",
+    "name": "Live Readings",
+    "page": "522317148711c883",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "sd-group",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "69cd0f6eb8c59e9a",
+    "type": "ui-group",
+    "name": "Statistics",
+    "page": "c2d2000000000002",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "sd-group",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "1e1c8ad1e64dcb7f",
+    "type": "ui-group",
+    "name": "History",
+    "page": "c2d2000000000002",
+    "width": 6,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "sd-group",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "0f733f2749a57b27",
+    "type": "serial-port",
+    "name": "Arduino USB",
+    "serialport": "COM3",
+    "serialbaud": "9600",
+    "databits": 8,
+    "parity": "none",
+    "stopbits": 1,
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "",
+    "responsetimeout": 10000
+  },
+  {
+    "id": "72c1f427893ab9d4",
+    "type": "debug",
+    "z": "24daa7ec4aa84e3b",
+    "name": "debug 1",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "413f798c8464ba9e",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Validate and parse readings",
+    "func": "// Strictly parse the Arduino telemetry; never treat errors as measurements.\nif (typeof msg.payload !== 'string') return null;\nconst m = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+);D=(-?\\d+(?:\\.\\d+)?);Q=(\\d+);M=([012]);E=([01])$/.exec(msg.payload.trim());\nif (!m) return null;\nconst [temperature, humidity, lightRaw, distance, threshold, mode, led] = m.slice(1).map(Number);\nif (![temperature, humidity, lightRaw, distance, threshold, mode, led].every(Number.isFinite)) return null;\nif (temperature < 0 || temperature > 50 || humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023 || threshold < 0 || threshold > 1023 ||\n    !(distance === -1 || (distance >= 2 && distance <= 400))) return null;\nmsg.payload = {\n    temperature, humidity, lightRaw,\n    lightVoltage: Number((lightRaw * 5 / 1023).toFixed(2)),\n    distanceCm: distance === -1 ? null : distance,\n    lightThreshold: threshold, ledMode: mode, ledOn: led === 1,\n    lowLight: lightRaw < threshold\n};\n// Tests use a separate flow context; they cannot update the live dashboard.\nflow.set('lastValid', Date.now());\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 100,
+    "wires": [
+      [
+        "72c1f427893ab9d4",
+        "943b98130f0efc6f",
+        "dbb605a5b080ba20",
+        "219b42d3d552a4d1",
+        "36cd16a3f9f96951",
+        "10e7f5ff44508e9b",
+        "5af25ed51e072d80",
+        "2f241ac659f00e64",
+        "77d1891cdf1d6a11",
+        "5ead85529b6e82da",
+        "c2d2000000000008",
+        "c2d2000000000014",
+        "c2d2000000000016"
+      ]
+    ]
+  },
+  {
+    "id": "943b98130f0efc6f",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Temperature",
+    "group": "d8f72698c39ffa2b",
+    "order": 2,
+    "value": "payload.temperature",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Temperature",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "50",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 135,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "dbb605a5b080ba20",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Humidity",
+    "group": "d8f72698c39ffa2b",
+    "order": 3,
+    "value": "payload.humidity",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Humidity",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 190,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "219b42d3d552a4d1",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Light Raw",
+    "group": "d8f72698c39ffa2b",
+    "order": 4,
+    "value": "payload.lightRaw",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Light Raw",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "ADC",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "1023",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 245,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "36cd16a3f9f96951",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Light Voltage",
+    "group": "d8f72698c39ffa2b",
+    "order": 5,
+    "value": "payload.lightVoltage",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Light Voltage",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "V",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "5",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "10e7f5ff44508e9b",
+    "type": "ui-chart",
+    "z": "24daa7ec4aa84e3b",
+    "group": "1e1c8ad1e64dcb7f",
+    "name": "Temperature History",
+    "label": "Temperature History",
+    "order": 1,
+    "chartType": "line",
+    "category": "Temperature",
+    "categoryType": "str",
+    "xAxisLabel": "Time",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Temperature (°C)",
+    "yAxisProperty": "payload.temperature",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "50",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": "4",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1100,
+    "y": 355,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5af25ed51e072d80",
+    "type": "ui-chart",
+    "z": "24daa7ec4aa84e3b",
+    "group": "1e1c8ad1e64dcb7f",
+    "name": "Light History",
+    "label": "Light History",
+    "order": 2,
+    "chartType": "line",
+    "category": "Light",
+    "categoryType": "str",
+    "xAxisLabel": "Time",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Light Raw (ADC)",
+    "yAxisProperty": "payload.lightRaw",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "1023",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": "4",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1100,
+    "y": 410,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2f241ac659f00e64",
+    "type": "ui-chart",
+    "z": "24daa7ec4aa84e3b",
+    "group": "1e1c8ad1e64dcb7f",
+    "name": "Humidity History",
+    "label": "Humidity History",
+    "order": 3,
+    "chartType": "line",
+    "category": "Humidity",
+    "categoryType": "str",
+    "xAxisLabel": "Time",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Humidity(%)",
+    "yAxisProperty": "payload.humidity",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": "4",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1100,
+    "y": 465,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "77d1891cdf1d6a11",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Calculate Statistics",
+    "func": "// Reset only statistics, not hardware settings or measurement history charts.\nif (msg.topic === 'reset') {\n    context.set('window', []);\n    context.set('maxTemperature', null);\n    msg.payload = {averageTemperature: 0, maxTemperature: 0, temperatureStdDev: 0,\n        lowLightPercent: 0, sampleCount: 0, windowCount: 0,\n        summary: 'Statistics reset. Waiting for fresh measurements.'};\n    return msg;\n}\nconst p = msg.payload;\nif (!p || !Number.isFinite(p.temperature) || typeof p.lowLight !== 'boolean') return null;\n// Latest 60 valid samples: about two minutes at the normal sampling interval.\nlet window = context.get('window') || [];\nwindow.push({temperature: p.temperature, lowLight: p.lowLight});\nif (window.length > 60) window.shift();\ncontext.set('window', window);\nconst recent = window.slice(-10);\nconst average = recent.reduce((s, r) => s + r.temperature, 0) / recent.length;\nconst mean = window.reduce((s, r) => s + r.temperature, 0) / window.length;\n// Population standard deviation describes temperature variability in this window.\nconst variance = window.reduce((s, r) => s + (r.temperature - mean) ** 2, 0) / window.length;\nconst previous = context.get('maxTemperature');\nconst maximum = previous == null ? p.temperature : Math.max(previous, p.temperature);\ncontext.set('maxTemperature', maximum);\nmsg.payload = {\n    averageTemperature: Number(average.toFixed(1)), maxTemperature: maximum,\n    temperatureStdDev: Number(Math.sqrt(variance).toFixed(2)),\n    lowLightPercent: Number((100 * window.filter(r => r.lowLight).length / window.length).toFixed(1)),\n    sampleCount: recent.length, windowCount: window.length,\n    summary: `${window.length}/60 samples in variability/light window; ${recent.length}/10 in average. Maximum since reset.`\n};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "context.set('window', []); context.set('maxTemperature', null);",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 950,
+    "wires": [
+      [
+        "60397754afbb52a5",
+        "15a6a7ea46f07cc1",
+        "977768cc2dcff959",
+        "c2d200000000001e",
+        "c2d200000000001f",
+        "c2d2000000000022"
+      ]
+    ]
+  },
+  {
+    "id": "60397754afbb52a5",
+    "type": "debug",
+    "z": "24daa7ec4aa84e3b",
+    "name": "debug 2",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "15a6a7ea46f07cc1",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Average Temperature (last 10)",
+    "group": "69cd0f6eb8c59e9a",
+    "order": 1,
+    "value": "payload.averageTemperature",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Average Temperature (last 10)",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "50",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 575,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "977768cc2dcff959",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Maximum Temperature ",
+    "group": "69cd0f6eb8c59e9a",
+    "order": 2,
+    "value": "payload.maxTemperature",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Maximum Temperature ",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "50",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 630,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5ead85529b6e82da",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Check Light Level",
+    "func": "msg.payload = msg.payload.lowLight ? 'Low light - turn on your desk lamp' : 'Light level is above the alert threshold';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 850,
+    "wires": [
+      [
+        "67e0bedeeb67d55a"
+      ]
+    ]
+  },
+  {
+    "id": "67e0bedeeb67d55a",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "d8f72698c39ffa2b",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "name": "Light Alert",
+    "label": "Light Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 850,
+    "wires": []
+  },
+  {
+    "id": "715f514f708a29a2",
+    "type": "serial in",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Arduino Sensor Data",
+    "serial": "0f733f2749a57b27",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "413f798c8464ba9e"
+      ]
+    ]
+  },
+  {
+    "id": "b6f24240bc9b6596",
+    "type": "function",
+    "z": "39fa3b29597919c9",
+    "name": "Validate and parse readings",
+    "func": "// Strictly parse the Arduino telemetry; never treat errors as measurements.\nif (typeof msg.payload !== 'string') return null;\nconst m = /^T=(-?\\d+(?:\\.\\d+)?);H=(\\d+(?:\\.\\d+)?);L=(\\d+);D=(-?\\d+(?:\\.\\d+)?);Q=(\\d+);M=([012]);E=([01])$/.exec(msg.payload.trim());\nif (!m) return null;\nconst [temperature, humidity, lightRaw, distance, threshold, mode, led] = m.slice(1).map(Number);\nif (![temperature, humidity, lightRaw, distance, threshold, mode, led].every(Number.isFinite)) return null;\nif (temperature < 0 || temperature > 50 || humidity < 0 || humidity > 100 ||\n    lightRaw < 0 || lightRaw > 1023 || threshold < 0 || threshold > 1023 ||\n    !(distance === -1 || (distance >= 2 && distance <= 400))) return null;\nmsg.payload = {\n    temperature, humidity, lightRaw,\n    lightVoltage: Number((lightRaw * 5 / 1023).toFixed(2)),\n    distanceCm: distance === -1 ? null : distance,\n    lightThreshold: threshold, ledMode: mode, ledOn: led === 1,\n    lowLight: lightRaw < threshold\n};\n// Tests use a separate flow context; they cannot update the live dashboard.\nflow.set('lastValid', Date.now());\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 300,
+    "wires": [
+      [
+        "3ab0e1ede44b0202"
+      ]
+    ]
+  },
+  {
+    "id": "8fe08de25d450ea4",
+    "type": "inject",
+    "z": "39fa3b29597919c9",
+    "name": "Valid Sample",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "T=29.4;H=40.0;L=107;D=35.0;Q=60;M=0;E=0",
+    "payloadType": "str",
+    "x": 130,
+    "y": 300,
+    "wires": [
+      [
+        "b6f24240bc9b6596"
+      ]
+    ]
+  },
+  {
+    "id": "3ab0e1ede44b0202",
+    "type": "debug",
+    "z": "39fa3b29597919c9",
+    "name": "Validation Result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 770,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "7a7af218b518ede8",
+    "type": "inject",
+    "z": "39fa3b29597919c9",
+    "name": "Invalid Humidity",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "T=29.4;H=150.0;L=107;D=35.0;Q=60;M=0;E=0",
+    "payloadType": "str",
+    "x": 140,
+    "y": 380,
+    "wires": [
+      [
+        "b6f24240bc9b6596"
+      ]
+    ]
+  },
+  {
+    "id": "1a74d57fd597bd13",
+    "type": "inject",
+    "z": "39fa3b29597919c9",
+    "name": "Invalid Format",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "T=abc;H=40.0;L=107;D=35.0;Q=60;M=0;E=0",
+    "payloadType": "str",
+    "x": 130,
+    "y": 460,
+    "wires": [
+      [
+        "b6f24240bc9b6596"
+      ]
+    ]
+  },
+  {
+    "id": "0a7def4b82ca03f4",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "@flowfuse/node-red-dashboard": "1.39.0",
+      "node-red-node-serialport": "2.1.1"
+    }
+  },
+  {
+    "id": "c2d2000000000002",
+    "type": "ui-page",
+    "name": "Statistics and History",
+    "ui": "7e7e59624f471d65",
+    "path": "/analysis",
+    "icon": "chart-line",
+    "layout": "grid",
+    "theme": "b63d901054e853e1",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 2,
+    "className": "sd-page",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "c2d2000000000001",
+    "type": "ui-group",
+    "name": "Desk Controls",
+    "page": "522317148711c883",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "sd-group",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "c2d200000000000a",
+    "type": "ui-button",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "name": "LED: Automatic",
+    "label": "LED: Automatic",
+    "order": 1,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "sd-button",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "AUTO",
+    "payloadType": "str",
+    "topic": "led",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 1100,
+    "wires": [
+      [
+        "c2d2000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "c2d200000000000b",
+    "type": "ui-button",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "name": "LED: ON",
+    "label": "LED: ON",
+    "order": 2,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "sd-button",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "ON",
+    "payloadType": "str",
+    "topic": "led",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 1155,
+    "wires": [
+      [
+        "c2d2000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "c2d200000000000c",
+    "type": "ui-button",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "name": "LED: OFF",
+    "label": "LED: OFF",
+    "order": 3,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "sd-button",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "OFF",
+    "payloadType": "str",
+    "topic": "led",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 1210,
+    "wires": [
+      [
+        "c2d2000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "c2d200000000000d",
+    "type": "ui-button",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "name": "Beep (200 ms)",
+    "label": "Beep (200 ms)",
+    "order": 4,
+    "width": 6,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "sd-button",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "BEEP",
+    "payloadType": "str",
+    "topic": "beep",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 1265,
+    "wires": [
+      [
+        "c2d2000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000006",
+    "type": "ui-slider",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "name": "Low-light threshold",
+    "label": "Low-light threshold (ADC)",
+    "tooltip": "Below this value triggers the warning; controls the LED in Automatic mode.",
+    "order": 5,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "outs": "end",
+    "topic": "threshold",
+    "topicType": "str",
+    "thumbLabel": "always",
+    "showTicks": "false",
+    "min": 0,
+    "max": 1023,
+    "step": 1,
+    "className": "",
+    "iconPrepend": "",
+    "iconAppend": "",
+    "color": "",
+    "colorTrack": "",
+    "colorThumb": "",
+    "showTextField": true,
+    "x": 180,
+    "y": 1330,
+    "wires": [
+      [
+        "c2d2000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000007",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "order": 6,
+    "width": "6",
+    "height": "1",
+    "name": "Applied settings",
+    "label": "Applied settings",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 1390,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000005",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "c2d2000000000001",
+    "order": 7,
+    "width": "6",
+    "height": "1",
+    "name": "Last command",
+    "label": "Last command",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 1450,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000003",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Validate dashboard commands",
+    "func": "// Whitelist commands before forwarding them to the Arduino.\nlet command;\nif (msg.topic === 'led' && ['AUTO', 'ON', 'OFF'].includes(msg.payload)) {\n    command = 'LED=' + msg.payload;\n} else if (msg.topic === 'beep' && msg.payload === 'BEEP') {\n    command = 'BEEP';\n} else if (msg.topic === 'threshold') {\n    const value = typeof msg.payload === 'number' ? msg.payload :\n        (typeof msg.payload === 'string' && /^\\d+$/.test(msg.payload) ? Number(msg.payload) : NaN);\n    if (!Number.isInteger(value) || value < 0 || value > 1023) return null;\n    command = 'LIGHT=' + value;\n} else return null;\n// Explicit newline: the shared serial config must leave addchar empty.\nreturn [{payload: command + '\\n'}, {payload: 'Sent: ' + command + '. Applied LED/threshold state is shown in live feedback.'}];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 500,
+    "y": 1265,
+    "wires": [
+      [
+        "c2d2000000000004"
+      ],
+      [
+        "c2d2000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000004",
+    "type": "serial out",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Commands to Arduino",
+    "serial": "0f733f2749a57b27",
+    "x": 800,
+    "y": 1265,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000008",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Read back applied settings",
+    "func": "const p = msg.payload;\nconst mode = ['Automatic', 'Forced ON', 'Forced OFF'][p.ledMode];\nreturn [{payload: `Threshold ${p.lightThreshold} ADC | LED ${mode} | Actual LED ${p.ledOn ? 'ON' : 'OFF'}`}, {payload:p.lightThreshold}];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 1100,
+    "wires": [
+      [
+        "c2d2000000000007"
+      ],
+      [
+        "c2d2000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000014",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Distance and nearby object",
+    "func": "const d=msg.payload.distanceCm;\nmsg.payload = d === null ? 'Unknown - no valid echo' : `${d.toFixed(1)} cm | ${d < 60 ? 'Object nearby (under 60 cm)' : 'No object within 60 cm'}`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 780,
+    "wires": [
+      [
+        "c2d2000000000015"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000015",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "d8f72698c39ffa2b",
+    "order": 6,
+    "width": "6",
+    "height": "1",
+    "name": "Distance / presence estimate",
+    "label": "Distance / presence estimate",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 790,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000016",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Only valid distance for chart",
+    "func": "return msg.payload.distanceCm === null ? null : msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 720,
+    "wires": [
+      [
+        "c2d2000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000017",
+    "type": "ui-chart",
+    "z": "24daa7ec4aa84e3b",
+    "group": "1e1c8ad1e64dcb7f",
+    "name": "Distance History",
+    "label": "Distance History",
+    "order": 4,
+    "chartType": "line",
+    "category": "Distance",
+    "categoryType": "str",
+    "xAxisLabel": "Time",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Distance (cm)",
+    "yAxisProperty": "payload.distanceCm",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "400",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": "4",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1100,
+    "y": 735,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2d200000000001e",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Temperature variability (last 60)",
+    "group": "69cd0f6eb8c59e9a",
+    "order": 3,
+    "value": "payload.temperatureStdDev",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Temperature variability (last 60)",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C SD",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "25",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 1215,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2d200000000001f",
+    "type": "ui-gauge",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Low-light samples (last 60)",
+    "group": "69cd0f6eb8c59e9a",
+    "order": 4,
+    "value": "payload.lowLightPercent",
+    "valueType": "msg",
+    "width": 3,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Low-light samples (last 60)",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#197fa1",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1100,
+    "y": 1270,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2d2000000000020",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "69cd0f6eb8c59e9a",
+    "order": 5,
+    "width": "6",
+    "height": "1",
+    "name": "Statistics window",
+    "label": "Statistics window",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 1570,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000022",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Explain window size",
+    "func": "msg.payload=msg.payload.summary;return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 1570,
+    "wires": [
+      [
+        "c2d2000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000021",
+    "type": "ui-button",
+    "z": "24daa7ec4aa84e3b",
+    "group": "69cd0f6eb8c59e9a",
+    "name": "Reset all statistics",
+    "label": "Reset all statistics",
+    "order": 6,
+    "width": 6,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "sd-button",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "reset",
+    "payloadType": "str",
+    "topic": "reset",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 180,
+    "y": 950,
+    "wires": [
+      [
+        "77d1891cdf1d6a11"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000028",
+    "type": "inject",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Check telemetry freshness",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 180,
+    "y": 1500,
+    "wires": [
+      [
+        "c2d2000000000029"
+      ]
+    ]
+  },
+  {
+    "id": "c2d2000000000029",
+    "type": "function",
+    "z": "24daa7ec4aa84e3b",
+    "name": "Mark missing or stale telemetry",
+    "func": "const t=flow.get('lastValid');\nmsg.payload=!t ? 'Waiting for valid Arduino data' : Date.now()-t>6000 ? 'STALE - no fresh valid readings for over 6 seconds' : 'Live - valid readings received';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 500,
+    "y": 1500,
+    "wires": [
+      [
+        "c2d200000000002a"
+      ]
+    ]
+  },
+  {
+    "id": "c2d200000000002a",
+    "type": "ui-text",
+    "z": "24daa7ec4aa84e3b",
+    "group": "d8f72698c39ffa2b",
+    "order": 0,
+    "width": "6",
+    "height": "1",
+    "name": "Sensor data status",
+    "label": "Sensor data status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1100,
+    "y": 1510,
+    "wires": []
+  },
+  {
+    "id": "c2d2000000000032",
+    "type": "ui-template",
+    "z": "24daa7ec4aa84e3b",
+    "group": "",
+    "page": "",
+    "ui": "7e7e59624f471d65",
+    "name": "Study desk CSS - both pages",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": ".sd-group { box-shadow: 0 5px 18px rgba(18,55,72,.07); border-top: 3px solid #185c77; }\n.sd-group .v-card-title { color: #16465c; font-weight: 650; }\n.sd-button .v-btn { border-radius: 9px; text-transform: none; }\n.sd-page { font-family: system-ui, sans-serif; }\n",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "site:style",
+    "className": "",
+    "x": 450,
+    "y": 1630,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2d200000000003c",
+    "type": "inject",
+    "z": "39fa3b29597919c9",
+    "name": "Unknown distance accepted",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "T=25.0;H=40.0;L=20;D=-1.0;Q=60;M=0;E=1",
+    "payloadType": "str",
+    "x": 180,
+    "y": 550,
+    "wires": [
+      [
+        "b6f24240bc9b6596"
+      ]
+    ]
+  },
+  {
+    "id": "c2d200000000003d",
+    "type": "inject",
+    "z": "39fa3b29597919c9",
+    "name": "Invalid distance rejected",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "T=25.0;H=40.0;L=20;D=500.0;Q=60;M=0;E=1",
+    "payloadType": "str",
+    "x": 180,
+    "y": 620,
+    "wires": [
+      [
+        "b6f24240bc9b6596"
+      ]
+    ]
+  }
 ]
